@@ -22,6 +22,23 @@ services:
   # Note: mindbase is now managed by Docker MCP Gateway via airis-catalog.yaml
   # The gateway handles stdio-to-SSE conversion automatically
 
+  # Ollama (AI model serving for embeddings)
+  # Required by mindbase for semantic search capabilities
+  ollama:
+    container_name: airis-ollama
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:11434/api/tags || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    restart: unless-stopped
+
   # Serena MCP Server (internal, port 8000)
   # Semantic code retrieval and editing capabilities
   # Only started with: docker compose --profile serena-remote up -d
@@ -90,7 +107,7 @@ services:
       - MCP_GATEWAY_URL=http://gateway:9390
       - MCP_CONFIG_PATH=/app/mcp-config.json
       - GATEWAY_CONFIG_PATH=/app/config/gateway-config.yaml
-      - SERENA_MODE=${SERENA_MODE:-serena-local}
+      - SERENA_MODE=${SERENA_MODE:-serena-remote}
       # Dynamic MCP: exposes only meta-tools (airis-find, airis-exec, airis-schema)
       # instead of all tools - reduces context token usage by ~98%
       # Set to "false" to disable and expose all tools directly
@@ -99,6 +116,8 @@ services:
       - ./mcp-config.json:/app/mcp-config.json:ro
       - ./config/gateway-config.yaml:/app/config/gateway-config.yaml:ro
       - ./profiles:/app/profiles:rw
+      # Workspace directory for serena-local mode
+      - ${HOST_WORKSPACE_DIR:-${HOME}/github}:/workspaces/projects:rw
       # Persistent data volumes
       - cache-uv:/root/.cache/uv        # uvx package cache (faster restarts)
       - cache-npm:/root/.npm            # npm package cache (faster restarts)
@@ -115,6 +134,7 @@ services:
 
 volumes:
   mindbase-data:    # PostgreSQL data for pgvector
+  ollama-data:      # Ollama models and data
   cache-uv:         # uvx package cache (persists airis-agent packages)
   cache-npm:        # npm package cache (persists npx server packages)
   memory-data:      # Knowledge graph JSON file
