@@ -70,7 +70,7 @@ DYNAMIC_MCP=false docker compose up -d
 | **memory** | npx | HOT | Knowledge graph (entities, relations) |
 | **sequential-thinking** | npx | COLD | Step-by-step reasoning |
 | **serena** | mcp-remote | COLD | Semantic code retrieval and editing |
-| **tavily** | npx | COLD | Web search via Tavily API |
+| **tavily** | npx | COLD | Web search (requires `TAVILY_API_KEY`) |
 | **playwright** | npx | COLD | Browser automation |
 | **magic** | npx | COLD | UI component generation |
 | **morphllm** | npx | COLD | Code editing with warpgrep |
@@ -343,6 +343,23 @@ curl http://localhost:9400/api/tools/status | jq '.servers[] | {name, status}'
 | [mindbase](https://github.com/agiletec-inc/mindbase) | Cross-session semantic memory |
 | [airis-workspace](https://github.com/agiletec-inc/airis-workspace) | Docker-first monorepo manager |
 
+## Documentation
+
+### MCP Server Usage Notes
+
+Detailed usage guides and common issues for individual MCP servers:
+
+- [MCP Usage Notes Index](docs/mcp-usage-notes/README.md) - Complete index of all MCP server guides
+- [Serena MCP Usage Notes](docs/mcp-usage-notes/SERENA_MCP_USAGE_NOTES.md) - Parameter naming, best practices, FAQ
+- [Tavily MCP Usage Notes](docs/mcp-usage-notes/TAVILY_MCP_USAGE_NOTES.md) - API key setup, 4 tools (search/extract/crawl/map), FAQ
+- [Context7 MCP Usage Notes](docs/mcp-usage-notes/CONTEXT7_MCP_USAGE_NOTES.md) - Library documentation lookup, two-step query flow, FAQ
+
+### Architecture & Design
+
+- [Architecture Overview](ARCHITECTURE.md) - System design and component interaction
+- [Intent Routing](docs/intent-routing.md) - Dynamic MCP routing details
+- [Migration Guide](docs/MIGRATION.md) - Upgrading from previous versions
+
 ## Troubleshooting
 
 ### Check Status
@@ -369,6 +386,29 @@ curl http://localhost:9400/process/servers/memory | jq
 # View server logs
 docker compose logs api | grep -i memory
 ```
+
+### MCP Tool Parameter Errors
+
+If you encounter parameter validation errors like:
+
+```
+Error: Field required [type=missing, input_value={'filename': ...
+```
+
+**Solution**: Use `airis-schema` to check correct parameter names:
+
+```bash
+# Step 1: Find the tool
+airis-find query="memory"
+
+# Step 2: Check parameter schema
+airis-schema tool="serena:write_memory"
+
+# Step 3: Use correct parameters
+airis-exec tool="serena:write_memory" arguments={"memory_file_name": "...", "content": "..."}
+```
+
+See [MCP Usage Notes](docs/mcp-usage-notes/) for detailed examples.
 
 ## License
 
