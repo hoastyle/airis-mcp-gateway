@@ -18,7 +18,10 @@ docs/mcp-usage-notes/
 ├── CHROME_DEVTOOLS_MCP_USAGE_NOTES.md
 ├── AIRIS_AGENT_MCP_USAGE_NOTES.md
 ├── AIRIS_COMMANDS_MCP_USAGE_NOTES.md
-└── AIRIS_GATEWAY_CONTROL_MCP_USAGE_NOTES.md
+├── AIRIS_GATEWAY_CONTROL_MCP_USAGE_NOTES.md
+├── MEMORY_MCP_USAGE_NOTES.md
+├── FETCH_MCP_USAGE_NOTES.md
+└── SEQUENTIAL_THINKING_MCP_USAGE_NOTES.md
 ```
 
 ---
@@ -130,6 +133,39 @@ docs/mcp-usage-notes/
 - ❌ 状态查询失败 → ✅ 确保 Gateway 正在运行
 - ❌ 服务器无法启用/禁用 → ✅ 检查 `mcp-config.json` 配置
 - ❌ 工具数量为 0 → ✅ 这是内部管理服务器，无独立工具
+
+**最后更新**: 2025-12-29
+
+### [Memory MCP](MEMORY_MCP_USAGE_NOTES.md)
+
+**功能**: 知识图谱管理 (实体、关系、观察)
+
+**常见问题**:
+- ❌ 实体名称冲突 → ✅ 先使用 `search_nodes` 检查是否存在
+- ❌ 关系类型模糊 → ✅ 使用主动语态 ("uses", "manages" 而非 "related_to")
+- ❌ 观察数组为空 → ✅ 必须提供至少一个观察
+
+**最后更新**: 2025-12-29
+
+### [Fetch MCP](FETCH_MCP_USAGE_NOTES.md)
+
+**功能**: 网页抓取和 Markdown 转换
+
+**常见问题**:
+- ❌ URL 格式错误 → ✅ 必须包含 `http://` 或 `https://` 协议
+- ❌ 内容被截断 → ✅ 增加 `max_length` 或使用 `start_index` 分页
+- ❌ Markdown 转换不完整 → ✅ 使用 `raw: true` 获取原始 HTML
+
+**最后更新**: 2025-12-29
+
+### [Sequential-thinking MCP](SEQUENTIAL_THINKING_MCP_USAGE_NOTES.md)
+
+**功能**: 结构化思维链推理 (支持修正和分支)
+
+**常见问题**:
+- ❌ 思考步数估计不准 → ✅ 动态调整 `totalThoughts`,这只是估计值
+- ❌ 过早结束思考链 → ✅ 持续设置 `nextThoughtNeeded: true` 直到真正完成
+- ❌ 修正时未指定步骤 → ✅ 设置 `isRevision: true` 时必须指定 `revisesThought`
 
 **最后更新**: 2025-12-29
 
