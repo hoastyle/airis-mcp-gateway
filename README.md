@@ -349,10 +349,20 @@ curl http://localhost:9400/api/tools/status | jq '.servers[] | {name, status}'
 
 Detailed usage guides and common issues for individual MCP servers:
 
-- [MCP Usage Notes Index](docs/mcp-usage-notes/README.md) - Complete index of all MCP server guides
-- [Serena MCP Usage Notes](docs/mcp-usage-notes/SERENA_MCP_USAGE_NOTES.md) - Parameter naming, best practices, FAQ
-- [Tavily MCP Usage Notes](docs/mcp-usage-notes/TAVILY_MCP_USAGE_NOTES.md) - API key setup, 4 tools (search/extract/crawl/map), FAQ
-- [Context7 MCP Usage Notes](docs/mcp-usage-notes/CONTEXT7_MCP_USAGE_NOTES.md) - Library documentation lookup, two-step query flow, FAQ
+**快速导航**:
+- [MCP Usage Notes Index](docs/mcp-usage-notes/README.md) - 完整的 MCP 服务器索引 (13/13 覆盖率, 多维导航)
+- [Quick Index](docs/mcp-usage-notes/QUICK_INDEX.md) - 按工具名称/功能/问题快速查询 (112 个工具)
+- [Documentation Template](docs/mcp-usage-notes/TEMPLATE.md) - 标准文档模板 (10 个章节)
+- [Maintenance Checklist](docs/mcp-usage-notes/MAINTENANCE_CHECKLIST.md) - 维护和质量检查清单
+
+**核心服务器文档**:
+- [Serena MCP](docs/mcp-usage-notes/SERENA_MCP_USAGE_NOTES.md) - 语义代码理解和项目内存 (23 工具)
+- [Tavily MCP](docs/mcp-usage-notes/TAVILY_MCP_USAGE_NOTES.md) - Web 搜索和实时信息 (4 工具, API key 设置)
+- [Context7 MCP](docs/mcp-usage-notes/CONTEXT7_MCP_USAGE_NOTES.md) - 官方库文档查询 (2 工具, 两步流程)
+- [Memory MCP](docs/mcp-usage-notes/MEMORY_MCP_USAGE_NOTES.md) - 知识图谱管理 (9 工具, 实体/关系/观察)
+- [Playwright MCP](docs/mcp-usage-notes/PLAYWRIGHT_MCP_USAGE_NOTES.md) - 浏览器自动化 (22 工具)
+
+查看 [完整列表](docs/mcp-usage-notes/README.md#完整服务器列表) 了解所有 13 个服务器的详细文档。
 
 ### Architecture & Design
 
