@@ -63,6 +63,8 @@ services:
       - --servers=time,mindbase
     expose:
       - "9390"
+    extra_hosts:
+      - "host.docker.internal:172.18.0.1"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - ${HOST_WORKSPACE_DIR:-${HOME}/github}:/workspace:rw

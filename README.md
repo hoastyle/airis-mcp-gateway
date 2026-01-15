@@ -480,7 +480,14 @@ curl http://localhost:9400/api/tools/status | jq '.servers[] | {name, status}'
 
 ## Troubleshooting
 
-### Check Status
+📚 **[Complete Troubleshooting Guide](docs/troubleshooting/README.md)**
+
+Common issues and solutions:
+- [Ollama Connection Fix](docs/troubleshooting/ollama-connection-fix.md) - Fix Mindbase MCP connection to local Ollama
+
+### Quick Diagnostics
+
+#### Check Status
 
 ```bash
 docker compose ps
@@ -488,14 +495,14 @@ docker compose logs --tail 50 api
 curl http://localhost:9400/metrics
 ```
 
-### Reset
+#### Reset
 
 ```bash
 docker compose down -v
 docker compose up -d
 ```
 
-### Process Server Issues
+#### Process Server Issues
 
 ```bash
 # Check specific server status
@@ -503,6 +510,22 @@ curl http://localhost:9400/process/servers/memory | jq
 
 # View server logs
 docker compose logs api | grep -i memory
+```
+
+#### Ollama Connection Issues
+
+```bash
+# Check Ollama listening
+ss -tlnp | grep 11434
+
+# Test Ollama API
+curl http://localhost:11434/api/version
+
+# Check host.docker.internal resolution
+docker exec airis-mcp-gateway-core getent hosts host.docker.internal
+
+# Check Mindbase errors
+docker logs airis-mcp-gateway-core 2>&1 | grep -i "failed.*embedding"
 ```
 
 ## License
